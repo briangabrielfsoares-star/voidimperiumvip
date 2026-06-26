@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0b0c" />
+    <meta name="description" content="SHOPVOID — marketplace clean em preto, branco e cinza com Pix, Mercado Pago, admin e catálogo completo." />
+    <title>SHOPVOID | Marketplace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <div id="app-shell">
+      <div class="topbar" role="banner">
+        <div class="container topbar__inner">
+          <span data-icon="truck"></span><strong>Frete grátis</strong> acima de R$120
+          <span class="topbar__sep"></span><span data-icon="shield"></span><strong>Compra segura</strong>
+          <span class="topbar__sep"></span><span data-icon="refresh"></span><strong>Reembolso grátis</strong> em até 4 dias
+          <span class="topbar__sep hide-mobile"></span><span class="hide-mobile" data-icon="globe"></span><strong class="hide-mobile">Produtos selecionados</strong>
+        </div>
+      </div>
+
+      <header class="header">
+        <div class="container header__inner">
+          <a class="brand magnetic" href="#/" data-action="route" aria-label="Ir para a página inicial">
+            <span class="brand__mark">V</span>
+            <span class="brand__text">SHOP<span>VOID</span></span>
+          </a>
+
+          <form id="search-form" class="search" autocomplete="off">
+            <label class="sr-only" for="search-input">Buscar produtos</label>
+            <input id="search-input" type="search" placeholder="Buscar produtos, marcas e categorias..." />
+            <button type="submit" class="btn btn--dark btn--icon" aria-label="Buscar"><span data-icon="search"></span></button>
+          </form>
+
+          <nav class="header-actions" aria-label="Ações rápidas">
+            <button class="header-action" data-action="open-login">
+              <span data-icon="user"></span>
+              <span><small>Entrar</small><strong>Minha conta</strong></span>
+            </button>
+            <a class="header-action" href="#/orders" data-action="route">
+              <span data-icon="package"></span>
+              <span><small>Pedidos</small><strong>Acompanhe</strong></span>
+            </a>
+            <button class="header-action header-action--cart" data-action="open-cart">
+              <span data-icon="cart"></span>
+              <span><small>Carrinho</small><strong id="cart-count">0</strong></span>
+            </button>
+          </nav>
+        </div>
+      </header>
+
+      <nav class="navline" aria-label="Menu principal">
+        <div class="container navline__inner">
+          <button class="btn btn--dark categories-btn" data-action="toggle-categories"><span data-icon="menu"></span> Categorias</button>
+          <a href="#/" data-action="route">Início</a>
+          <a href="#/offers" data-action="route">Ofertas</a>
+          <a href="#/best" data-action="route">Mais vendidos</a>
+          <a href="#/new" data-action="route">Novidades</a>
+          <a href="#/imported" data-action="route">Importados</a>
+          <a href="#/promos" data-action="route">Promoções</a>
+          <a href="#/seller" data-action="route">Vender</a>
+          <a href="#/complaints" data-action="route">Reclame aqui</a>
+        </div>
+      </nav>
+
+      <aside id="category-panel" class="category-panel" aria-hidden="true">
+        <div class="category-panel__head">
+          <strong>Categorias</strong>
+          <button class="icon-btn" data-action="close-categories" aria-label="Fechar categorias"><span data-icon="x"></span></button>
+        </div>
+        <div id="category-panel-list" class="category-panel__list"></div>
+      </aside>
+
+      <main id="app" class="page" tabindex="-1"></main>
+
+      <footer class="footer">
+        <div class="container footer-grid">
+          <div>
+            <a class="brand brand--footer" href="#/" data-action="route"><span class="brand__mark">V</span><span class="brand__text">SHOP<span>VOID</span></span></a>
+            <p>Marketplace clean, rápido e organizado para produtos selecionados. Pagamentos via Pix e Mercado Pago.</p>
+          </div>
+          <div>
+            <h4>Comprar</h4>
+            <a href="#/offers" data-action="route">Ofertas</a>
+            <a href="#/best" data-action="route">Mais vendidos</a>
+            <a href="#/new" data-action="route">Novidades</a>
+          </div>
+          <div>
+            <h4>Ajuda</h4>
+            <a href="#/orders" data-action="route">Meus pedidos</a>
+            <a href="#/seller" data-action="route">Vender</a>
+          <a href="#/complaints" data-action="route">Reclame aqui</a>
+            <a href="#/checkout" data-action="route">Pagamento</a>
+          </div>
+          <div>
+            <h4>Void</h4>
+            <a href="#/seller" data-action="route">Painel vendedor</a>
+            <a href="#/complaints" data-action="route">Suporte</a>
+            <button class="sound-toggle" id="sound-toggle" data-action="toggle-sound">Som: ligado</button>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <div id="cart-drawer" class="drawer" aria-hidden="true">
+      <div class="drawer__overlay" data-action="close-cart"></div>
+      <section class="drawer__panel" aria-label="Carrinho">
+        <div class="drawer__head">
+          <div><small>SHOPVOID</small><h2>Carrinho</h2></div>
+          <button class="icon-btn" data-action="close-cart" aria-label="Fechar carrinho"><span data-icon="x"></span></button>
+        </div>
+        <div id="cart-items" class="cart-items"></div>
+        <div class="drawer__foot">
+          <div class="total-line"><span>Subtotal</span><strong id="cart-subtotal">R$0,00</strong></div>
+          <div class="total-line muted"><span>Frete</span><span id="cart-shipping">R$0,00</span></div>
+          <button class="btn btn--dark btn--full" data-action="go-checkout">Finalizar compra</button>
+        </div>
+      </section>
+    </div>
+
+    <div id="modal-root" class="modal-root" aria-live="polite"></div>
+    <div id="toast-root" class="toast-root" aria-live="polite"></div>
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,75 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function userEmail() {
+      return request.auth.token.email;
+    }
+
+    function isAdmin() {
+      return signedIn()
+        && userEmail() == "briangabrielfsoares@gmail.com";
+    }
+
+    match /users/{userId} {
+      allow read, create, update: if signedIn()
+        && request.auth.uid == userId;
+      allow delete: if isAdmin();
+    }
+
+    match /products/{productId} {
+      allow read: if true;
+
+      allow create: if signedIn()
+        && request.resource.data.ownerEmail == userEmail();
+
+      allow update, delete: if signedIn()
+        && (
+          resource.data.ownerEmail == userEmail()
+          || isAdmin()
+        );
+    }
+
+    match /orders/{orderId} {
+      allow create: if signedIn()
+        && request.resource.data.buyerEmail == userEmail()
+        && userEmail() in request.resource.data.visibleTo;
+
+      allow read: if signedIn()
+        && (
+          isAdmin()
+          || userEmail() in resource.data.visibleTo
+        );
+
+      allow update, delete: if isAdmin();
+    }
+
+    match /complaints/{complaintId} {
+      allow create: if true;
+      allow read, update, delete: if isAdmin();
+    }
+
+    match /stores/{storeId} {
+      allow read: if true;
+
+      allow create: if signedIn()
+        && request.resource.data.ownerEmail == userEmail();
+
+      allow update, delete: if signedIn()
+        && (
+          resource.data.ownerEmail == userEmail()
+          || isAdmin()
+        );
+    }
+
+    match /sites/{siteId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+  }
+}
